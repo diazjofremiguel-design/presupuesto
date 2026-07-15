@@ -1,0 +1,75 @@
+# ============================================================================
+# Parámetros del Control Presupuestario — extraídos de la matriz de referencia
+# "Control_Ppto_TI_Operaciones_2026".
+#
+# Todo lo que en la matriz era una convención implícita (tipos de cambio, banda
+# del semáforo, monedas, categorías, tratamiento del % aprobado) queda aquí como
+# parámetro editable. Cambiar el negocio = editar este archivo, no el código.
+# ============================================================================
+
+organization:
+  entity: "OPERACIONES - Gerencia TI"
+  responsible: "Responsable TI"
+  fiscal_year: 2026
+  base_currency: "CLP"
+
+# Tipos de cambio a la moneda base (CLP). Editable por periodo/escenario.
+# Fuente: cabecera de la matriz (Tipo cambio USD→CLP y Valor UF de referencia).
+exchange_rates:
+  USD: 941.63      # 1 USD = 941.63 CLP
+  UF: 38500.0      # 1 UF  = 38.500 CLP
+  CLP: 1.0
+
+# Semáforo de control. Banda de tolerancia sobre la desviación relativa
+# (Real - Presupuesto) / Presupuesto, medida sobre COSTOS (outflows).
+# Fuente: hoja "Instrucciones" -> "🟢 En rango (±10%) | 🔴 Excedido (>+10%) | 🟡 Sub-ejecución (<-10%)".
+semaforo:
+  over_threshold: 0.10     # > +10%  -> ROJO (excedido / sobre-ejecución)
+  under_threshold: -0.10   # < -10%  -> AMARILLO (sub-ejecución)
+  # Dentro de [under, over] -> VERDE (en rango)
+
+# Severidad adicional para alertas escaladas (además del semáforo de 3 estados).
+severity_thresholds:
+  warning: 0.10
+  critical: 0.20
+
+# Categorías / cuentas contables reconocidas en la matriz.
+accounts:
+  - code: "OPEX-SEC"
+    name: "Servicios externos críticos operacional"
+    type: "outflow"
+  - code: "DEP-OPE"
+    name: "Depreciación del ejercicio operacional"
+    type: "outflow"
+
+# Monedas admitidas en las líneas presupuestarias.
+currencies: ["CLP", "USD", "UF"]
+
+# Tipos de recurrencia del gasto.
+recurrence_types: ["Recurrente", "Adicional"]
+
+# Tratamiento del % Aprobado (palanca de aprobación presupuestaria).
+#   presupuesto_aprobado = monto_solicitado * approval_pct
+# Casos límite documentados en la matriz:
+#   = 0    -> ítem excluido del presupuesto
+#   < 1    -> aprobación parcial (0.40, 0.75, 0.90, 0.95, ...)
+#   = 1    -> aprobación total
+#   > 1    -> ampliación de presupuesto (p.ej. 1.40)
+approval:
+  excluded_when_zero: true
+  allow_expansion_over_100: true
+
+# Etiquetas de los 12 periodos del año fiscal (formato ISO 'YYYY-MM').
+period_labels:
+  - "2026-01"
+  - "2026-02"
+  - "2026-03"
+  - "2026-04"
+  - "2026-05"
+  - "2026-06"
+  - "2026-07"
+  - "2026-08"
+  - "2026-09"
+  - "2026-10"
+  - "2026-11"
+  - "2026-12"
